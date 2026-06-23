@@ -11,3 +11,7 @@ dist
 # Logs and editor/OS junk
 *.log
 .DS_Store
+
+# Local tool config & generated dev PWA output
+.claude/
+dev-dist/
