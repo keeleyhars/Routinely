@@ -1,0 +1,19 @@
+/* A soft, gently pulsing placeholder shown while a section loads. */
+.loading-bar {
+  height: 12px;
+  border-radius: 9999px;
+  opacity: 0.18;
+  animation: loading-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.28; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar {
+    animation: none;
+    opacity: 0.18;
+  }
+}

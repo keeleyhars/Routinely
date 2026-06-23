@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(npm run *)",
+      "Bash(python3 /tmp/gen_icon.py public/pwa-512x512.png)",
+      "Bash(sips -z 192 192 public/pwa-512x512.png --out public/pwa-192x192.png)",
+      "Bash(sips -z 180 180 public/pwa-512x512.png --out public/apple-touch-icon.png)",
+      "Bash(curl -s -o /dev/null -w \"app: HTTP %{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s -X POST http://localhost:5173/api/coach -H 'Content-Type: application/json' -d '{\"question\":\"What order should I do my day in?\",\"summary\":\"Priorities: edit client video, send invoice\\\\nScheduled: 2:00 pm Filming call\"}' -w '\\\\n[HTTP %{http_code}]\\\\n')",
+      "Bash(python3 /tmp/gen_app_icon.py public/pwa-1024x1024.png)",
+      "Bash(sips -z 512 512 public/pwa-1024x1024.png --out public/pwa-512x512.png)",
+      "Bash(sips -z 192 192 public/pwa-1024x1024.png --out public/pwa-192x192.png)",
+      "Bash(sips -z 180 180 public/pwa-1024x1024.png --out public/apple-touch-icon.png)",
+      "Bash(git config *)",
+      "Bash(echo \"name: $\\(git config user.name 2>&1\\)\")",
+      "Bash(echo \"email: $\\(git config user.email 2>&1\\)\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git check-ignore *)",
+      "Bash(grep -E '\\(^|/\\)\\\\.env$|node_modules')"
+    ]
+  }
+}

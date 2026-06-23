@@ -1,0 +1,7 @@
+# Never upload local secrets — env vars are set in the Vercel dashboard instead.
+.env
+.env.local
+
+# Not needed in the deploy
+node_modules
+dist

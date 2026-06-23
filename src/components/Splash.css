@@ -1,0 +1,118 @@
+/* Animated splash screen — a list of 4 items ticking off, top to bottom. */
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f2ee; /* matches the app background */
+  /* After the items finish + a brief hold, gently fade the whole splash out. */
+  animation: splash-fade 0.6s ease 3.3s forwards;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Time-of-day greeting that gently pops in. */
+.splash-greeting {
+  margin: 0;
+  /* Elegant serif italic (fonts built into Apple devices, with web fallbacks). */
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
+    'Times New Roman', serif;
+  font-style: italic;
+  font-size: 34px;
+  font-weight: 700;
+  color: #2c3e59;
+  /* Gently fade in first (the checklist ticks in right after it settles). */
+  opacity: 0;
+  transform: translateY(6px);
+  animation: splash-greeting-in 0.5s ease forwards;
+}
+
+.splash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.splash-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* The circular checkbox: starts as a coloured outline, fills with its colour. */
+.splash-box {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--c);
+  background: transparent;
+  animation: splash-fill 0.45s ease var(--delay) forwards;
+}
+
+/* The white tick inside the checkbox: fades + scales in. */
+.splash-tick {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: splash-tick 0.4s ease var(--delay) forwards;
+}
+
+/* The task bar: starts faded, brightens to full. */
+.splash-bar {
+  width: var(--w);
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--c);
+  opacity: 0.25;
+  animation: splash-bar 0.45s ease var(--delay) forwards;
+}
+
+@keyframes splash-fill {
+  from { background: transparent; }
+  to { background: var(--c); }
+}
+
+@keyframes splash-tick {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes splash-bar {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@keyframes splash-greeting-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-fade {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Respect users who prefer reduced motion: show the finished state, no animation. */
+@media (prefers-reduced-motion: reduce) {
+  .splash { animation: none; }
+  .splash-greeting { opacity: 1; transform: none; animation: none; }
+  .splash-box { background: var(--c); animation: none; }
+  .splash-tick { opacity: 1; transform: none; animation: none; }
+  .splash-bar { opacity: 1; animation: none; }
+}

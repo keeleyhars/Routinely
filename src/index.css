@@ -1,0 +1,15 @@
+/* Loads Tailwind CSS — gives us utility classes like text-lg, p-4, rounded-2xl, etc. */
+@import "tailwindcss";
+
+/* App-wide defaults: warm off-white background (from the design system), light mode. */
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: #F4F2EE; /* warm grey (cards sit on top in white) */
+  color: #2C3E59;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
